@@ -98,12 +98,15 @@ To repeat the evaluation:
 
 ```bash
 python evaluation/run_retrieval_eval.py              # retrieval table
+python evaluation/run_generation_eval.py             # answer quality
 pip install psutil
 python evaluation/systems_metrics.py                 # speed and memory
 python retrieval/experiment2_fusion_sweep.py         # fusion comparison
 ```
 
-These scripts overwrite the matching files in `data/evaluation/`.
+These scripts overwrite the matching files in `data/evaluation/`. Commit or copy the originals first.
+
+Retrieval scores should repeat exactly. Answer-quality scores will vary a little, because the language model does not write the same text every time. The citation score should also come out higher than 21 of 24: that figure was measured before the citation guard existed, and the guard now runs on every answer.
 
 ## Repository structure
 
